@@ -1,0 +1,8 @@
+com\dineswift\servlet\LoginServlet.class
+com\dineswift\servlet\TestDBConnectionServlet.class
+com\dineswift\servlet\RegisterServlet.class
+com\dineswift\model\User.class
+com\dineswift\servlet\LogoutServlet.class
+com\dineswift\servlet\HelloServlet.class
+com\dineswift\dao\UserDAO.class
+com\dineswift\util\DBConnection.class
