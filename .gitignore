@@ -6,9 +6,6 @@
 .project
 .settings/
 
-# Ignore IntelliJ IDEA files (optional)
-.idea/
-*.iml
 
 # Ignore OS-specific junk
 .DS_Store
