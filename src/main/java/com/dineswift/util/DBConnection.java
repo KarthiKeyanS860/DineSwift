@@ -7,7 +7,7 @@ import java.sql.SQLException;
 
 // JDBC section
 public class DBConnection {
-	private static final String URL = "jdbc:mysql://127.0.0.1:3306/dineswift"; 
+	private static final String URL = "jdbc:mysql://root:xKkVhpxXDUcipWeNXWpEGlexJuIFcATj@gondola.proxy.rlwy.net:56692/railway"; 
     private static final String USER = "root";     
     private static final String PASSWORD = "1507"; 
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
@@ -24,3 +24,4 @@ public class DBConnection {
     }
 
 }
+
