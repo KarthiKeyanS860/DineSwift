@@ -1,20 +1,21 @@
-# Use an official Maven image to build the project
+# Stage 1: Build the WAR using Maven
 FROM maven:3.9.6-eclipse-temurin-17 AS build
 WORKDIR /app
-
-# Copy all files and build the project
 COPY . .
 RUN mvn clean package -DskipTests
 
-# Use a lightweight JDK image for running
-FROM eclipse-temurin:17-jdk
-WORKDIR /app
+# Stage 2: Run it with Tomcat
+FROM tomcat:10.1-jdk17
+WORKDIR /usr/local/tomcat/webapps/
 
-# Copy built JAR file from the previous stage
-COPY --from=build /app/target/*.war /app/DineSwift.war
+# Remove default ROOT app
+RUN rm -rf ROOT
 
-# Expose the port your app runs on (usually 8080 for Tomcat)
+# Copy your WAR file as ROOT.war
+COPY --from=build /app/target/*.war ./ROOT.war
+
+# Expose the default Tomcat port
 EXPOSE 8080
 
-# Run the WAR file using Tomcat (embedded)
-CMD ["java", "-jar", "DineSwift.war"]
+# Start Tomcat
+CMD ["catalina.sh", "run"]
